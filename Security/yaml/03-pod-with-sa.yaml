@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sa-demo
+  namespace: dev
+  labels:
+    app.kubernetes.io/name: sa-demo
+spec:
+  serviceAccountName: app-sa
+  containers:
+  - name: sa-demo
+    image: nginx:latest
+    resources:
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+      requests:
+        memory: "128Mi"
+        cpu: "500m"
+    ports:
+      - containerPort: 80
